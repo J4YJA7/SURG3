@@ -225,7 +225,7 @@ struct ChargeSession: Identifiable {
     var durationSec: Double { max(0, end.timeIntervalSince(start)) }
     var avgWatts: Double { durationSec > 0 ? totalWattSeconds / durationSec : 0 }
     var energyWh: Double { totalWattSeconds / 3600.0 }
-    var isActive: Bool { end == start || samples == 0 ? false : false } // computed externally
+    var isActive: Bool { samples > 0 && end > start } // computed externally
 }
 
 enum AppTab: String, CaseIterable, Identifiable {
