@@ -516,9 +516,9 @@ struct ContentView: View {
 
             statusPill(r)
         }
-        .padding(.leading, 76)
-        .padding(.trailing, 22)
-        .padding(.vertical, 14)
+        .padding(.leading, 84)
+        .padding(.trailing, 28)
+        .padding(.vertical, 20)
         .background(Theme.bg)
     }
 
@@ -534,7 +534,7 @@ struct ContentView: View {
                         .font(.system(size: 11, weight: .semibold))
                         .foregroundStyle(model.selectedTab == tab ? Theme.accent : Theme.tertiary)
                         .frame(maxWidth: .infinity)
-                        .padding(.vertical, 6)
+                        .padding(.vertical, 8)
                         .background(
                             ZStack {
                                 if model.selectedTab == tab {
@@ -549,10 +549,10 @@ struct ContentView: View {
                 .buttonStyle(.plain)
             }
         }
-        .padding(3)
+        .padding(8)
         .background(.ultraThinMaterial, in: Capsule())
         .overlay(Capsule().stroke(Theme.border, lineWidth: 1))
-        .frame(width: 260)
+        .frame(width: 300)
         .animation(.spring(response: 0.35, dampingFraction: 0.85), value: model.selectedTab)
     }
 
@@ -929,7 +929,7 @@ struct ContentView: View {
                 specDivider
                 specRow("Adapter rating", r.adapterWatts.map { "\($0) W" } ?? (r.externalConnected ? "Not reported" : "—"))
                 specDivider
-                specRow("Battery health", healthString(r))
+                Color.clear.frame(height: 6)
                 specDivider
                 specRow("Charge state", r.chargingActive ? "Active" : "Inactive", valueColor: r.chargingActive ? Theme.accent : Theme.secondary)
             }
@@ -980,14 +980,7 @@ struct ContentView: View {
         return String(format: "%.1f", Double(t) / 10.0)
     }
 
-    private func healthString(_ r: BatteryReading) -> String {
-        if let h = r.batteryHealthPercent, let cycles = r.cycleCount {
-            return "\(h)% (\(cycles) cycles)"
-        }
-        if let h = r.batteryHealthPercent { return "\(h)%" }
-        if let cycles = r.cycleCount { return "\(cycles) cycles" }
-        return "—"
-    }
+
 
     private func etaString(_ r: BatteryReading) -> String {
         if let mins = r.timeToEightyMin {
@@ -1032,7 +1025,7 @@ struct ContentView: View {
                         .font(.system(size: 11, weight: .medium))
                         .foregroundStyle(Theme.text)
                         .padding(.horizontal, 10)
-                        .padding(.vertical, 6)
+                        .padding(.vertical, 8)
                         .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(Color.white.opacity(0.05)))
                         .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).stroke(Theme.border, lineWidth: 1))
                 }
@@ -1239,7 +1232,7 @@ struct ContentView: View {
                         specDivider
                         specRow("Design capacity", r.designCapacity.map { "\($0) mAh" } ?? "—")
                         specDivider
-                        specRow("Health", healthString(r))
+                        Color.clear.frame(height: 6)
                         specDivider
                         specRow("Cycle count", r.cycleCount.map { "\($0)" } ?? "—")
                         specDivider
